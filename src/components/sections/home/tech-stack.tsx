@@ -1,15 +1,18 @@
 "use client";
 
-import React, { Suspense, useCallback, useRef, useState, useEffect } from "react";
+import React, {
+  Suspense,
+  useCallback,
+  useRef,
+  useState,
+  useEffect,
+} from "react";
 import { motion, useInView } from "framer-motion";
-import dynamic from "next/dynamic";
+
 import type { Application, SplineEvent } from "@splinetool/runtime";
 import gsap from "gsap";
 
-const Spline = dynamic(() => import("@splinetool/react-spline"), {
-  ssr: false,
-  loading: () => null,
-});
+import Spline from "@splinetool/react-spline/next";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
